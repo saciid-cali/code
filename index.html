@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adeeg-Hufan Multi-Page</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        /* Navigation Bar */
+        nav {
+            background: #1e293b;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 24px; font-weight: bold; color: #3b82f6; }
+
+        nav ul { display: flex; list-style: none; }
+
+        nav ul li { margin-left: 20px; }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Qaybta muhiimka ah: Qari boggaga hadda aan la rabin */
+        .page { display: none; padding: 50px 10%; animation: fadeIn 0.5s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page Styles */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            border-radius: 15px;
+        }
+
+        /* Services Styles */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 8px; }
+
+        /* Contact & Table Styles */
+        .contact-form { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 10px; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { background: #3b82f6; color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 5px; width: 100%; }
+        
+        .display-area { margin-top: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #3b82f6; color: white; }
+        .delete-btn { background: #ef4444; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ADEEG-HUFAN</div>
+        <ul>
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('services')">Services</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Ku soo dhawaaw Adeeg-Hufan</h1>
+            <p>Xarunta xalalka dhijitaalka ah iyo horumarinta ganacsiga.</p>
+        </div>
+        <div style="margin-top: 40px; text-align: center;">
+            <h2>Maxaad nooga dooranaysaa?</h2>
+            <p>Waxaan leenahay khibrad 10 sano ah iyo koox xirfadlayaal ah.</p>
+        </div>
+    </div>
+
+    <div id="services" class="page">
+        <h2 style="text-align: center; margin-bottom: 30px;">Adeegyada aan Bixino</h2>
+        <div class="service-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=500&q=60" alt="Dev">
+                <h3>Web Development</h3>
+                <p>Dhisidda boggaga internet-ka ee heerka sare ah.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=500&q=60" alt="Analysis">
+                <h3>Data Analysis</h3>
+                <p>Falanqaynta xogta ganacsiga si go'aano sax ah loo gaaro.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <div class="contact-form">
+            <h2>Nala Soo Xiriir</h2>
+            <form id="mainForm">
+                <input type="text" id="name" placeholder="Magacaaga" required>
+                <input type="email" id="email" placeholder="Email-kaaga" required>
+                <textarea id="message" rows="4" placeholder="Farriintaada"></textarea>
+                <button type="submit" class="btn">Kaydi Xogta</button>
+            </form>
+        </div>
+
+        <div class="display-area">
+            <h3>Xogta lagu kaydiyey halkan:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Magaca</th>
+                        <th>Email</th>
+                        <th>Farriinta</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+</html>
